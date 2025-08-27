@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        /* Define color variables */
+        :root {
+            --Light: #f9f9f9;
+            --Dark: #222222;
+            --Accent-Dark: #300419;
+            --Accent: #ebae22;
+            --Accent-Light: #eec0bd;
+            --Background: #471738;
+        }
+
+        /* Reset some default styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            
+            color: var(--Dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            background-color: var(--Accent-Dark);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-start;
+            gap: 1.5rem;
+        }
+
+        @media all and (max-width: 999px) {
+            nav ul {
+                margin: 0 5vw 0 5vw;
+
+            }
+        }
+
+        @media all and (min-width: 1000px) {
+            nav ul {
+                margin: 0 20vw 0 20vw;
+
+            }
+        }
+
+        nav ul li a {
+            color: var(--Light);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            color: var(--Accent-Light);
+        }
+
+        /* Main content */
+        main {
+            flex: 1;
+            
+            background: #FFBB48;
+            background-color:var(--Background);
+            background: linear-gradient(76deg, rgba(255, 187, 72, 0.6) 8%, rgba(217, 136, 82, 0.6) 15%, rgba(158, 57, 97, 0.6) 18%, rgba(218, 117, 140, 0.6) 19%, rgba(255, 154, 166, 0.6) 20%, rgba(216, 146, 193, 0.6) 20%, rgba(183, 139, 216, 0.6) 21%, rgba(201, 106, 180, 0.6) 22%, rgba(217, 77, 148, 0.6) 24%, rgba(139, 41, 126, 0.6) 26%, rgba(199, 110, 93, 0.6) 29%, rgba(231, 147, 75, 0.6) 32%, rgba(255, 187, 72, 0.6) 36%, rgba(255, 243, 0, 0.6) 41%, rgba(103, 116, 86, 0.6) 42%, rgba(18, 157, 124, 0.6) 43%, rgba(39, 206, 12, 0.6) 45%, rgba(255, 168, 199, 0.6) 46%, rgba(65, 0, 50, 0.6) 48%, rgba(135, 169, 233, 0.6) 50%, rgba(113, 102, 177, 0.6) 52%, rgba(163, 141, 195, 0.6) 53%, rgba(245, 203, 225, 0.6) 54%, rgba(157, 188, 243, 0.6) 55%, rgba(214, 185, 230, 0.6) 57%, rgba(255, 183, 221, 0.6) 58%, rgba(255, 174, 142, 0.6) 62%, rgba(255, 167, 80, 0.6) 65%, rgba(227, 181, 43, 0.6) 69%, rgba(255, 137, 85, 0.6) 74%, rgba(219, 111, 74, 0.6) 78%, rgba(254, 170, 144, 0.6) 83%, rgba(196, 75, 70, 0.6) 87%, rgba(191, 67, 69, 0.6) 89%, rgba(145, 46, 81, 0.6) 91%, rgba(101, 26, 93, 0.6) 95%, rgba(198, 61, 131, 0.6) 98%), rgba(0, 0, 0,1);
+            color: var(--Dark);
+        }
+
+        h1,
+        h2 {
+            font-size: 5cap;
+            color: var(--Accent-Dark);
+        }
+
+        p {
+            color: var(--Dark);
+        }
+
+        /* Sections hidden by default */
+        section {
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        #home {
+            position: relative;
+            height: 100vh;
+            background: url("hero_image.jpg") no-repeat center center/cover;
+            display: none;
+            /* default hidden */
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home.active {
+            display: flex;
+            /* only active state shows full hero */
+        }
+
+        #home::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(34, 34, 34, 0.6);
+            /* dark overlay */
+        }
+
+        #home .hero-content {
+            position: relative;
+            z-index: 1;
+            color: var(--Light);
+            max-width: 800px;
+            padding: 1rem;
+        }
+
+        #home h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--Light);
+        }
+
+        #home p {
+            font-size: 1.25rem;
+            color: var(--Light);
+        }
+        #home hr {
+            border-width: 2px;
+            border-style: solid;
+            border-color: var(--Light);
+            margin: 0px 0px 10px 0px;
+        }
+        /* Footer */
+        footer {
+            background-color: var(--Accent-Dark);
+
+            text-align: center;
+            padding: 0.5rem;
+            margin: 0;
+        }
+
+        footer p {
+            color: var(--Accent-Light);
+            font-weight: 900;
+        }
+
+        .page-content {
+            margin: 2vh auto 0 auto;
+            background-color: var(--Light);
+            opacity: 96%;
+            min-height: 80vh;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .page-content hr {
+            color: var(--Accent-Dark);
+            margin-bottom: 1vh;
+        }
+
+        @media all and (max-width: 999px) {
+            .page-content {
+                width: 90vw;
+
+            }
+        }
+
+        @media all and (min-width: 1000px) {
+            .page-content {
+                width: 60vw;
+
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav>
+        <ul>
+            <li><a href="#home" data-target="home">Home</a></li>
+            <li><a href="#projects" data-target="projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main content -->
+    <main>
+        <section id="home">
+            <div class="hero-content">
+                <h1>Welcome to My Portfolio</h1>
+                <hr>
+                <p>This is a simple template. Add your introduction, resume, or photo here.</p>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="page-content">
+                <h2>Projects</h2>
+                <hr>
+                <p>Showcase your projects here with descriptions, images, or links.</p>
+                
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Your Name | Portfolio Website</p>
+    </footer>
+
+    <script>
+        function showSectionFromHash() {
+            const hash = window.location.hash || "#home";
+            const sections = document.querySelectorAll("main section");
+
+            sections.forEach(section => {
+                if ("#" + section.id === hash) {
+                    section.classList.add("active");
+                } else {
+                    section.classList.remove("active");
+                }
+            });
+
+            // Prevent auto-scrolling to the section
+            window.scrollTo(0, 0);
+        }
+
+        // Handle initial load
+        window.addEventListener("DOMContentLoaded", showSectionFromHash);
+
+        // Handle back/forward buttons
+        window.addEventListener("hashchange", showSectionFromHash);
+
+        // Prevent default anchor scroll
+        document.querySelectorAll("nav a").forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+                const target = link.getAttribute("href");
+                history.pushState(null, "", target);
+                showSectionFromHash();
+            });
+        });
+    </script>
+</body>
+
+</html>
